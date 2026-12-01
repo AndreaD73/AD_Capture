@@ -1,0 +1,13 @@
+build/
+tmp/
+out/
+.vs/
+*.exe
+*.o
+*.obj
+*.pdb
+
+# Internal working notes, packaging and diagnostics: not part of the public tree
+Progetto/
+pubblicazione/
+pacchetto.ps1

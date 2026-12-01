@@ -1,0 +1,70 @@
+#include <windows.h>
+#include "src/Resources.h"
+
+// Application icon: Tray.cpp already looks up ID
+// 101 (it previously fell back to the generic system icon because none existed).
+101 ICON "assets/ad-capture.ico"
+
+// Launch animation frames (RCDATA: raw PNGs, decoded by WIC at
+// runtime) and sound (raw mp3, extracted to disk by Animation.cpp because MCI
+// needs a real file). Paths are relative to the project folder because
+// rc.exe resolves them from there, not from build/.
+//
+// Literal numeric IDs, not "IDR_FRAME_FIRST+N": rc.exe does not evaluate
+// the expression as an integer, it only takes the macro name, and all 30
+// frames collapsed onto the same ID (only one survived).
+// Must stay in sync with IDR_FRAME_FIRST=200 in Resources.h.
+200 RCDATA "assets/lancio/frame-01.png"
+201 RCDATA "assets/lancio/frame-02.png"
+202 RCDATA "assets/lancio/frame-03.png"
+203 RCDATA "assets/lancio/frame-04.png"
+204 RCDATA "assets/lancio/frame-05.png"
+205 RCDATA "assets/lancio/frame-06.png"
+206 RCDATA "assets/lancio/frame-07.png"
+207 RCDATA "assets/lancio/frame-08.png"
+208 RCDATA "assets/lancio/frame-09.png"
+209 RCDATA "assets/lancio/frame-10.png"
+210 RCDATA "assets/lancio/frame-11.png"
+211 RCDATA "assets/lancio/frame-12.png"
+212 RCDATA "assets/lancio/frame-13.png"
+213 RCDATA "assets/lancio/frame-14.png"
+214 RCDATA "assets/lancio/frame-15.png"
+215 RCDATA "assets/lancio/frame-16.png"
+216 RCDATA "assets/lancio/frame-17.png"
+217 RCDATA "assets/lancio/frame-18.png"
+218 RCDATA "assets/lancio/frame-19.png"
+219 RCDATA "assets/lancio/frame-20.png"
+220 RCDATA "assets/lancio/frame-21.png"
+221 RCDATA "assets/lancio/frame-22.png"
+222 RCDATA "assets/lancio/frame-23.png"
+223 RCDATA "assets/lancio/frame-24.png"
+224 RCDATA "assets/lancio/frame-25.png"
+225 RCDATA "assets/lancio/frame-26.png"
+226 RCDATA "assets/lancio/frame-27.png"
+227 RCDATA "assets/lancio/frame-28.png"
+228 RCDATA "assets/lancio/frame-29.png"
+229 RCDATA "assets/lancio/frame-30.png"
+IDR_SOUND_LANCIO RCDATA "assets/lancio-sfera.mp3"
+
+1 VERSIONINFO
+FILEVERSION 0,2,13,0
+PRODUCTVERSION 0,2,13,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "AD"
+            VALUE "FileDescription", "AD Capture"
+            VALUE "FileVersion", "0.2.13.0"
+            VALUE "ProductName", "AD Capture"
+            VALUE "ProductVersion", "0.2.13.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
